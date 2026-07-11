@@ -1,8 +1,10 @@
 # Flowboard
 
+**[Live demo → https://migsrkrd.github.io/Trello-Mock/](https://migsrkrd.github.io/Trello-Mock/)**
+
 A production-quality, Trello-inspired project management application built as a portfolio piece. It recreates the *feeling* of using Trello — the workflow, interactions, and information density — with a cleaner 2026 enterprise aesthetic inspired by Linear, GitHub, and Notion.
 
-![Screenshot placeholder — add your own screenshot here](./docs/screenshot-placeholder.png)
+![Flowboard — Engineering Sprint board](public/screenshot.png)
 
 ## Overview
 
@@ -118,11 +120,31 @@ npm run preview
 
 ## Deployment
 
-The `dist/` folder is a static SPA. Deploy to Vercel, Netlify, or any static host:
+### GitHub Pages (automatic)
+
+Pushing to `main` triggers the [deploy workflow](.github/workflows/deploy.yml), which builds and publishes the site.
+
+**One-time setup in your GitHub repo:**
+
+1. Go to **Settings → Pages**
+2. Under **Build and deployment**, set **Source** to **GitHub Actions**
+
+After that, every `git push origin main` deploys automatically.
+
+**Live URL:** https://migsrkrd.github.io/Trello-Mock/
+
+### Manual / other hosts
 
 ```bash
 npm run build
-# Upload dist/ or connect your git repo
+# Upload dist/ to Vercel, Netlify, or any static host
+```
+
+For a local production preview with the same base path as GitHub Pages:
+
+```bash
+BASE_PATH=/Trello-Mock/ npm run build
+npm run preview
 ```
 
 ## Keyboard Shortcuts
@@ -133,10 +155,6 @@ npm run build
 | `Escape` | Close modal, palette, or menus |
 | `Enter` | Save inline edits |
 | `Delete` | Archive selected card |
-
-## Screenshots
-
-> Add screenshots of the board view, card modal, command palette, and dark mode here.
 
 ## Future Improvements
 
