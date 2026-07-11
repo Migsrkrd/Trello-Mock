@@ -2,21 +2,52 @@
   flex: 1;
   overflow-x: auto;
   overflow-y: hidden;
-  padding: 8px 12px 12px;
-  display: flex;
-  flex-direction: column;
+  padding: 12px 16px 16px;
+  background: var(--bg-board);
 }
 
 .board-lists {
   display: flex;
   align-items: flex-start;
   height: 100%;
-  gap: 0;
+  gap: 12px;
 }
 
-.list-column--overlay {
-  opacity: 0.9;
-  box-shadow: var(--shadow-dropdown);
-  transform: rotate(2deg);
+.board-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--text-secondary);
+  background: var(--bg-board);
+}
+
+.board-empty h2 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.board-empty p { font-size: 14px; }
+
+.card-drag-overlay {
+  transform: rotate(2deg) scale(1.02);
+  box-shadow: var(--shadow-drag);
+  cursor: grabbing;
+  opacity: 0.95;
+}
+
+.list-drag-overlay {
+  width: var(--list-width);
+  padding: 12px 16px;
+  background: var(--bg-list);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-drag);
+  transform: rotate(1deg) scale(1.02);
+  font-weight: 600;
+  color: var(--text-primary);
   cursor: grabbing;
 }

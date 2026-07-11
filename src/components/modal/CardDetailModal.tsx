@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { useBoardStore } from '../../context/boardStore';
+import { useAppStore } from '../../store/appStore';
 import { Avatar } from '../common/Avatar';
 import {
   ActivityIcon,
@@ -35,29 +35,30 @@ const PRIORITIES: { value: Priority; label: string }[] = [
 ];
 
 export function CardDetailModal() {
-  const selectedCardId = useBoardStore((s) => s.selectedCardId);
-  const card = useBoardStore((s) => (s.selectedCardId ? s.cards[s.selectedCardId] : null));
-  const lists = useBoardStore((s) => s.lists);
-  const labels = useBoardStore((s) => s.labels);
-  const members = useBoardStore((s) => s.members);
-  const comments = useBoardStore((s) => s.comments);
-  const activity = useBoardStore((s) => s.activity);
-  const board = useBoardStore((s) => s.board);
-  const selectCard = useBoardStore((s) => s.selectCard);
-  const updateCard = useBoardStore((s) => s.updateCard);
-  const deleteCard = useBoardStore((s) => s.deleteCard);
-  const archiveCard = useBoardStore((s) => s.archiveCard);
-  const copyCard = useBoardStore((s) => s.copyCard);
-  const toggleCardLabel = useBoardStore((s) => s.toggleCardLabel);
-  const toggleCardMember = useBoardStore((s) => s.toggleCardMember);
-  const addChecklistItem = useBoardStore((s) => s.addChecklistItem);
-  const toggleChecklistItem = useBoardStore((s) => s.toggleChecklistItem);
-  const deleteChecklistItem = useBoardStore((s) => s.deleteChecklistItem);
-  const addComment = useBoardStore((s) => s.addComment);
-  const setCardCover = useBoardStore((s) => s.setCardCover);
-  const addLabel = useBoardStore((s) => s.addLabel);
-  const toggleWatchCard = useBoardStore((s) => s.toggleWatchCard);
-  const currentUserId = useBoardStore((s) => s.currentUserId);
+  const selectedCardId = useAppStore((s) => s.selectedCardId);
+  const card = useAppStore((s) => (s.selectedCardId ? s.cards[s.selectedCardId] : null));
+  const lists = useAppStore((s) => s.lists);
+  const labels = useAppStore((s) => s.labels);
+  const members = useAppStore((s) => s.members);
+  const comments = useAppStore((s) => s.comments);
+  const activity = useAppStore((s) => s.activity);
+  const activeBoardId = useAppStore((s) => s.activeBoardId);
+  const boards = useAppStore((s) => s.boards);
+  const selectCard = useAppStore((s) => s.selectCard);
+  const updateCard = useAppStore((s) => s.updateCard);
+  const deleteCard = useAppStore((s) => s.deleteCard);
+  const archiveCard = useAppStore((s) => s.archiveCard);
+  const copyCard = useAppStore((s) => s.copyCard);
+  const toggleCardLabel = useAppStore((s) => s.toggleCardLabel);
+  const toggleCardMember = useAppStore((s) => s.toggleCardMember);
+  const addChecklistItem = useAppStore((s) => s.addChecklistItem);
+  const toggleChecklistItem = useAppStore((s) => s.toggleChecklistItem);
+  const deleteChecklistItem = useAppStore((s) => s.deleteChecklistItem);
+  const addComment = useAppStore((s) => s.addComment);
+  const setCardCover = useAppStore((s) => s.setCardCover);
+  const addLabel = useAppStore((s) => s.addLabel);
+  const toggleWatchCard = useAppStore((s) => s.toggleWatchCard);
+  const currentUserId = useAppStore((s) => s.currentUserId);
 
   const [editingTitle, setEditingTitle] = useState(false);
   const [editingDescription, setEditingDescription] = useState(false);
@@ -91,6 +92,7 @@ export function CardDetailModal() {
 
   if (!selectedCardId || !card) return null;
 
+  const board = boards[activeBoardId];
   const list = lists[card.listId];
   const cardLabels = card.labelIds.map((id) => labels[id]).filter(Boolean);
   const cardMembers = card.memberIds.map((id) => members[id]).filter(Boolean);
@@ -562,7 +564,7 @@ export function CardDetailModal() {
                       key={l.id}
                       className={`card-modal__picker-item ${l.id === card.listId ? 'card-modal__picker-item--selected' : ''}`}
                       onClick={() => {
-                        useBoardStore.getState().moveCard(card.id, l.id, l.cardIds.length);
+                        useAppStore.getState().moveCard(card.id, l.id, l.cardIds.length);
                         setShowMoveMenu(false);
                       }}
                     >

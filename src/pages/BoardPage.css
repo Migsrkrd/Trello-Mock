@@ -4,8 +4,7 @@
   height: 100vh;
   width: 100vw;
   overflow: hidden;
-  position: relative;
-  background: var(--trello-blue);
+  background: var(--bg-base);
 }
 
 .board-page__content {

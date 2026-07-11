@@ -20,50 +20,20 @@ interface CardProps {
 }
 
 export const Card = memo(function Card({
-  card,
-  labels,
-  members,
-  commentCount,
-  isDragging,
-  isFiltered,
-  onClick,
-  onContextMenu,
+  card, labels, members, commentCount, isDragging, isFiltered, onClick, onContextMenu,
 }: CardProps) {
-  const {
-    attributes,
-    listeners,
-    setNodeRef,
-    transform,
-    transition,
-    isDragging: isSortableDragging,
-  } = useSortable({
+  const { attributes, listeners, setNodeRef, transform, transition, isDragging: isSortableDragging } = useSortable({
     id: card.id,
     data: { type: 'card', listId: card.listId },
   });
 
-  const style = {
-    transform: CSS.Transform.toString(transform),
-    transition,
-  };
-
-  const cardLabels = card.labelIds
-    .map((id) => labels.find((l) => l.id === id))
-    .filter(Boolean) as Label[];
-
-  const cardMembers = card.memberIds
-    .map((id) => members.find((m) => m.id === id))
-    .filter(Boolean) as Member[];
-
+  const style = { transform: CSS.Transform.toString(transform), transition };
+  const cardLabels = card.labelIds.map((id) => labels.find((l) => l.id === id)).filter(Boolean) as Label[];
+  const cardMembers = card.memberIds.map((id) => members.find((m) => m.id === id)).filter(Boolean) as Member[];
   const { total: checklistTotal, completed: checklistCompleted } = getChecklistProgress(card);
   const dueStatus = getDueDateStatus(card);
-  const hasBadges =
-    card.dueDate ||
-    checklistTotal > 0 ||
-    card.attachments.length > 0 ||
-    commentCount > 0 ||
-    card.watched;
-
   const dragging = isDragging || isSortableDragging;
+  const hasBadges = card.dueDate || checklistTotal > 0 || card.attachments.length > 0 || commentCount > 0 || card.watched || card.description;
 
   return (
     <div
@@ -75,25 +45,19 @@ export const Card = memo(function Card({
       {...attributes}
       {...listeners}
     >
-      {card.coverColor && (
-        <div className={`card__cover cover-${card.coverColor}`} />
-      )}
-
+      {card.coverColor && <div className={`card__cover cover-${card.coverColor}`} />}
       <div className="card__content">
         {cardLabels.length > 0 && (
           <div className="card__labels">
             {cardLabels.map((label) => (
-              <span
-                key={label.id}
-                className={`card__label label-${label.color}`}
-                title={label.name}
-              />
+              <span key={label.id} className={`card__label label-${label.color}`} title={label.name} />
             ))}
           </div>
         )}
-
-        <p className="card__title">{card.title}</p>
-
+        <p className="card__title">
+          {card.emoji && <span className="card__emoji">{card.emoji}</span>}
+          {card.title}
+        </p>
         {hasBadges && (
           <div className="card__badges">
             {card.dueDate && (
@@ -103,45 +67,23 @@ export const Card = memo(function Card({
                 {card.dueComplete && <span className="card__badge-check">✓</span>}
               </span>
             )}
-            {card.description && (
-              <span className="card__badge" title="This card has a description">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z" />
-                </svg>
+            {card.priority && (
+              <span className={`card__badge card__badge--priority card__badge--priority-${card.priority}`}>
+                {card.priority}
               </span>
             )}
-            {commentCount > 0 && (
-              <span className="card__badge">
-                <CommentIcon size={12} />
-                {commentCount}
-              </span>
-            )}
-            {card.attachments.length > 0 && (
-              <span className="card__badge">
-                <AttachmentIcon size={12} />
-                {card.attachments.length}
-              </span>
-            )}
+            {commentCount > 0 && <span className="card__badge"><CommentIcon size={12} />{commentCount}</span>}
+            {card.attachments.length > 0 && <span className="card__badge"><AttachmentIcon size={12} />{card.attachments.length}</span>}
             {checklistTotal > 0 && (
-              <span
-                className={`card__badge ${checklistCompleted === checklistTotal ? 'card__badge--complete' : ''}`}
-              >
-                <ChecklistIcon size={12} />
-                {checklistCompleted}/{checklistTotal}
+              <span className={`card__badge ${checklistCompleted === checklistTotal ? 'card__badge--complete' : ''}`}>
+                <ChecklistIcon size={12} />{checklistCompleted}/{checklistTotal}
               </span>
             )}
-            {card.watched && (
-              <span className="card__badge card__badge--watch">
-                <WatchIcon size={12} />
-              </span>
-            )}
+            {card.watched && <span className="card__badge card__badge--watch"><WatchIcon size={12} /></span>}
           </div>
         )}
-
         {cardMembers.length > 0 && (
-          <div className="card__members">
-            <AvatarGroup members={cardMembers} max={3} size="sm" />
-          </div>
+          <div className="card__members"><AvatarGroup members={cardMembers} max={3} size="sm" /></div>
         )}
       </div>
     </div>

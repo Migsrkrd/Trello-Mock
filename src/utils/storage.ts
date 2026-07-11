@@ -1,19 +1,21 @@
-import type { BoardData, Card, FilterState } from '../types';
-import { matchesDueDateFilter } from './dates';
+import type { AppData, Card, FilterState, Theme, UndoAction } from '../types';
+import { STORAGE_KEY } from '../types';
 
-const STORAGE_KEY = 'trello-mock-board';
-
-export function loadBoardData(): BoardData | null {
+export function loadAppData(): AppData | null {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return null;
-    return JSON.parse(raw) as BoardData;
+    if (!raw) {
+      const legacy = localStorage.getItem('trello-mock-board');
+      if (legacy) return null;
+      return null;
+    }
+    return JSON.parse(raw) as AppData;
   } catch {
     return null;
   }
 }
 
-export function saveBoardData(data: BoardData): void {
+export function saveAppData(data: AppData): void {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
   } catch {
@@ -21,54 +23,31 @@ export function saveBoardData(data: BoardData): void {
   }
 }
 
-export function cardMatchesFilters(
-  card: Card,
-  filters: FilterState
-): boolean {
+export function cardMatchesFilters(card: Card, filters: FilterState): boolean {
   if (card.archived) return false;
-
   if (filters.text) {
     const q = filters.text.toLowerCase();
-    const match =
-      card.title.toLowerCase().includes(q) ||
-      card.description.toLowerCase().includes(q);
-    if (!match) return false;
+    if (!card.title.toLowerCase().includes(q) && !card.description.toLowerCase().includes(q)) {
+      return false;
+    }
   }
-
   if (filters.memberIds.length > 0) {
-    const hasMember = filters.memberIds.some((id) => card.memberIds.includes(id));
-    if (!hasMember) return false;
+    if (!filters.memberIds.some((id) => card.memberIds.includes(id))) return false;
   }
-
   if (filters.labelIds.length > 0) {
-    const hasLabel = filters.labelIds.some((id) => card.labelIds.includes(id));
-    if (!hasLabel) return false;
+    if (!filters.labelIds.some((id) => card.labelIds.includes(id))) return false;
   }
-
-  if (filters.dueDate) {
-    if (!matchesDueDateFilter(card, filters.dueDate)) return false;
-  }
-
-  if (filters.priority) {
-    if (card.priority !== filters.priority) return false;
-  }
-
-  if (filters.completion === 'complete') {
-    if (!card.dueComplete) return false;
-  }
-
-  if (filters.completion === 'incomplete') {
-    if (card.dueComplete) return false;
-  }
-
+  if (filters.priority && card.priority !== filters.priority) return false;
+  if (filters.completion === 'complete' && !card.dueComplete) return false;
+  if (filters.completion === 'incomplete' && card.dueComplete) return false;
   return true;
 }
 
 export function getChecklistProgress(card: Card): { total: number; completed: number } {
   let total = 0;
   let completed = 0;
-  for (const checklist of card.checklists) {
-    for (const item of checklist.items) {
+  for (const cl of card.checklists) {
+    for (const item of cl.items) {
       total++;
       if (item.completed) completed++;
     }
@@ -76,10 +55,59 @@ export function getChecklistProgress(card: Card): { total: number; completed: nu
   return { total, completed };
 }
 
-export function getLabelColorClass(color: string): string {
-  return `label-${color}`;
+export function getActiveFilterCount(filters: FilterState): number {
+  let count = 0;
+  if (filters.text) count++;
+  if (filters.memberIds.length) count += filters.memberIds.length;
+  if (filters.labelIds.length) count += filters.labelIds.length;
+  if (filters.dueDate) count++;
+  if (filters.priority) count++;
+  if (filters.completion) count++;
+  return count;
 }
 
-export function getCoverColorClass(color: string): string {
-  return `cover-${color}`;
+export function extractPersistData(state: {
+  workspaces: AppData['workspaces'];
+  boards: AppData['boards'];
+  lists: AppData['lists'];
+  cards: AppData['cards'];
+  labels: AppData['labels'];
+  members: AppData['members'];
+  comments: AppData['comments'];
+  activity: AppData['activity'];
+  activeWorkspaceId: string;
+  activeBoardId: string;
+  theme: Theme;
+  searchHistory: string[];
+  version: number;
+}): AppData {
+  return {
+    version: state.version,
+    workspaces: state.workspaces,
+    boards: state.boards,
+    lists: state.lists,
+    cards: state.cards,
+    labels: state.labels,
+    members: state.members,
+    comments: state.comments,
+    activity: state.activity,
+    activeWorkspaceId: state.activeWorkspaceId,
+    activeBoardId: state.activeBoardId,
+    theme: state.theme,
+    searchHistory: state.searchHistory,
+  };
+}
+
+export function createUndoAction(
+  type: UndoAction['type'],
+  label: string,
+  payload: unknown
+): UndoAction {
+  return {
+    id: `${Date.now()}`,
+    type,
+    label,
+    payload,
+    expiresAt: Date.now() + 8000,
+  };
 }

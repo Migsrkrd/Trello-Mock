@@ -1,23 +1,27 @@
 import { useEffect } from 'react';
-import { useBoardStore } from '../context/boardStore';
-import { BoardHeader } from '../components/header/BoardHeader';
+import { useAppStore } from '../store/appStore';
+import { TopNav } from '../components/header/TopNav';
+import { BoardToolbar } from '../components/header/BoardToolbar';
 import { Board } from '../components/board/Board';
 import { CardDetailModal } from '../components/modal/CardDetailModal';
-import { SideMenu } from '../components/sidebar/SideMenu';
 import { FilterPanel } from '../features/filters/FilterPanel';
+import { FilterChips } from '../features/filters/FilterChips';
+import { CommandPalette } from '../features/command-palette/CommandPalette';
 import { ContextMenuHandler } from '../components/common/ContextMenuHandler';
+import { Toast } from '../components/common/Toast';
+import { CollaborationFeed } from '../features/collaboration/CollaborationFeed';
 import { useKeyboardShortcuts } from '../hooks/useKeyboardShortcuts';
+import { useFakeCollaboration } from '../hooks/useFakeCollaboration';
 import './BoardPage.css';
 
 export function BoardPage() {
-  const initialize = useBoardStore((s) => s.initialize);
-  const closeContextMenu = useBoardStore((s) => s.closeContextMenu);
+  const initialize = useAppStore((s) => s.initialize);
+  const closeContextMenu = useAppStore((s) => s.closeContextMenu);
 
   useKeyboardShortcuts();
+  useFakeCollaboration();
 
-  useEffect(() => {
-    initialize();
-  }, [initialize]);
+  useEffect(() => { initialize(); }, [initialize]);
 
   useEffect(() => {
     const handleClick = () => closeContextMenu();
@@ -27,14 +31,18 @@ export function BoardPage() {
 
   return (
     <div className="board-page">
-      <BoardHeader />
+      <TopNav />
+      <BoardToolbar />
+      <FilterChips />
       <div className="board-page__content">
         <Board />
       </div>
       <FilterPanel />
-      <SideMenu />
       <CardDetailModal />
+      <CommandPalette />
       <ContextMenuHandler />
+      <Toast />
+      <CollaborationFeed />
     </div>
   );
 }

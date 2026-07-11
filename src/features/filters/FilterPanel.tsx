@@ -1,16 +1,18 @@
-import { useBoardStore } from '../../context/boardStore';
+import { useAppStore } from '../../store/appStore';
 import { CloseIcon } from '../../components/common/Icons';
 import type { Priority } from '../../types';
 import './FilterPanel.css';
 
 export function FilterPanel() {
-  const filterPanelOpen = useBoardStore((s) => s.filterPanelOpen);
-  const filters = useBoardStore((s) => s.filters);
-  const members = useBoardStore((s) => s.members);
-  const labels = useBoardStore((s) => s.labels);
-  const toggleFilterPanel = useBoardStore((s) => s.toggleFilterPanel);
-  const setFilters = useBoardStore((s) => s.setFilters);
-  const clearFilters = useBoardStore((s) => s.clearFilters);
+  const filterPanelOpen = useAppStore((s) => s.filterPanelOpen);
+  const filters = useAppStore((s) => s.filters);
+  const members = useAppStore((s) => s.members);
+  const labels = useAppStore((s) => s.labels);
+  const activeBoardId = useAppStore((s) => s.activeBoardId);
+  const boards = useAppStore((s) => s.boards);
+  const toggleFilterPanel = useAppStore((s) => s.toggleFilterPanel);
+  const setFilters = useAppStore((s) => s.setFilters);
+  const clearFilters = useAppStore((s) => s.clearFilters);
 
   if (!filterPanelOpen) return null;
 
@@ -29,6 +31,11 @@ export function FilterPanel() {
       : [...current, labelId];
     setFilters({ labelIds: next });
   };
+
+  const board = boards[activeBoardId];
+  const boardLabels = board
+    ? board.labelIds.map((id) => labels[id]).filter(Boolean)
+    : Object.values(labels);
 
   const hasActiveFilters =
     filters.memberIds.length > 0 ||
@@ -70,7 +77,7 @@ export function FilterPanel() {
       <div className="filter-panel__section">
         <h4>Labels</h4>
         <div className="filter-panel__labels">
-          {Object.values(labels).map((label) => (
+          {boardLabels.map((label) => (
             <button
               key={label.id}
               className={`filter-panel__label label-${label.color} ${filters.labelIds.includes(label.id) ? 'filter-panel__label--active' : ''}`}
