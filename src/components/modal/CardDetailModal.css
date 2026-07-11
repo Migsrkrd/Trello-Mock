@@ -1,0 +1,594 @@
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.64);
+  z-index: 9000;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 48px 16px;
+  overflow-y: auto;
+}
+
+.card-modal {
+  position: relative;
+  width: 100%;
+  max-width: 768px;
+  background: var(--color-gray-50);
+  border-radius: var(--modal-radius);
+  box-shadow: var(--shadow-modal);
+  min-height: 200px;
+}
+
+.card-modal__cover {
+  height: 96px;
+  border-radius: var(--modal-radius) var(--modal-radius) 0 0;
+}
+
+.card-modal__close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--card-radius);
+  color: var(--color-gray-600);
+  transition: background var(--transition-fast);
+}
+
+.card-modal__close:hover {
+  background: rgba(9, 30, 66, 0.08);
+}
+
+.card-modal__body {
+  display: flex;
+  padding: 0 16px 16px;
+  gap: 16px;
+}
+
+.card-modal__main {
+  flex: 1;
+  min-width: 0;
+  padding-top: 16px;
+}
+
+.card-modal__sidebar {
+  width: 168px;
+  flex-shrink: 0;
+  padding-top: 16px;
+}
+
+.card-modal__header {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.card-modal__card-icon {
+  color: var(--color-gray-600);
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.card-modal__title {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--color-gray-800);
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: var(--card-radius);
+  transition: background var(--transition-fast);
+  word-break: break-word;
+}
+
+.card-modal__title:hover {
+  background: rgba(9, 30, 66, 0.08);
+}
+
+.card-modal__title-input {
+  flex: 1;
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--color-gray-800);
+  background: var(--color-white);
+  border: none;
+  border-radius: var(--card-radius);
+  padding: 4px 8px;
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--trello-blue);
+  resize: none;
+}
+
+.card-modal__list-info {
+  font-size: var(--font-size-sm);
+  color: var(--color-gray-600);
+  margin-bottom: 16px;
+  padding-left: 32px;
+}
+
+.card-modal__section {
+  margin-bottom: 24px;
+}
+
+.card-modal__section-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  color: var(--color-gray-800);
+}
+
+.card-modal__section-header h3 {
+  font-size: var(--font-size-md);
+  font-weight: 600;
+}
+
+.card-modal__section-label {
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  color: var(--color-gray-600);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.card-modal__labels-section,
+.card-modal__members-section,
+.card-modal__due-section {
+  display: inline-block;
+  margin-right: 16px;
+  margin-bottom: 12px;
+  padding-left: 32px;
+}
+
+.card-modal__labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.card-modal__label {
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-white);
+  min-height: 20px;
+  min-width: 40px;
+  transition: opacity var(--transition-fast);
+}
+
+.card-modal__label:hover {
+  opacity: 0.85;
+}
+
+.card-modal__members {
+  display: flex;
+  gap: 4px;
+}
+
+.card-modal__member-btn {
+  border-radius: 50%;
+  transition: opacity var(--transition-fast);
+}
+
+.card-modal__member-btn:hover {
+  opacity: 0.85;
+}
+
+.card-modal__due-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  border-radius: var(--card-radius);
+  background: rgba(9, 30, 66, 0.08);
+  font-size: var(--font-size-sm);
+}
+
+.card-modal__due-badge--overdue {
+  background: var(--label-red);
+  color: var(--color-white);
+}
+
+.card-modal__due-badge--complete {
+  background: var(--label-green);
+  color: var(--color-white);
+}
+
+.card-modal__due-complete {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+}
+
+.card-modal__desc {
+  padding: 8px 12px;
+  background: rgba(9, 30, 66, 0.04);
+  border-radius: var(--card-radius);
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+  color: var(--color-gray-800);
+  cursor: pointer;
+  white-space: pre-wrap;
+  margin-left: 28px;
+  transition: background var(--transition-fast);
+}
+
+.card-modal__desc:hover {
+  background: rgba(9, 30, 66, 0.08);
+}
+
+.card-modal__desc--empty {
+  color: var(--color-gray-600);
+  background: rgba(9, 30, 66, 0.04);
+}
+
+.card-modal__desc-input {
+  width: 100%;
+  padding: 8px 12px;
+  border: none;
+  border-radius: var(--card-radius);
+  box-shadow: inset 0 0 0 2px var(--trello-blue);
+  outline: none;
+  resize: vertical;
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+  margin-left: 28px;
+}
+
+.card-modal__desc-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  margin-left: 28px;
+}
+
+.card-modal__checklist-percent {
+  font-size: var(--font-size-sm);
+  color: var(--color-gray-600);
+  margin-left: auto;
+}
+
+.card-modal__progress-bar {
+  height: 8px;
+  background: rgba(9, 30, 66, 0.08);
+  border-radius: 4px;
+  margin: 0 0 8px 28px;
+  overflow: hidden;
+}
+
+.card-modal__progress-fill {
+  height: 100%;
+  background: var(--label-green);
+  border-radius: 4px;
+  transition: width var(--transition-normal);
+}
+
+.card-modal__checklist {
+  margin-left: 28px;
+}
+
+.card-modal__checklist-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 6px 0;
+}
+
+.card-modal__checklist-item input[type='checkbox'] {
+  margin-top: 3px;
+  cursor: pointer;
+}
+
+.card-modal__checklist-done {
+  text-decoration: line-through;
+  color: var(--color-gray-500);
+}
+
+.card-modal__checklist-delete {
+  margin-left: auto;
+  opacity: 0;
+  color: var(--color-gray-500);
+  transition: opacity var(--transition-fast);
+}
+
+.card-modal__checklist-item:hover .card-modal__checklist-delete {
+  opacity: 1;
+}
+
+.card-modal__add-item {
+  margin-left: 28px;
+  margin-top: 4px;
+}
+
+.card-modal__add-item input {
+  width: 100%;
+  padding: 8px 12px;
+  border: none;
+  border-radius: var(--card-radius);
+  box-shadow: inset 0 0 0 2px var(--trello-blue);
+  outline: none;
+  font-size: var(--font-size-base);
+}
+
+.card-modal__attachments {
+  margin-left: 28px;
+}
+
+.card-modal__attachment {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+}
+
+.card-modal__attachment-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 40px;
+  background: rgba(9, 30, 66, 0.04);
+  border-radius: var(--card-radius);
+  color: var(--color-gray-600);
+}
+
+.card-modal__attachment-name {
+  font-size: var(--font-size-base);
+  font-weight: 500;
+  color: var(--color-gray-800);
+}
+
+.card-modal__attachment-date {
+  display: block;
+  font-size: var(--font-size-xs);
+  color: var(--color-gray-500);
+}
+
+.card-modal__comment-box {
+  display: flex;
+  gap: 8px;
+  margin-left: 28px;
+  margin-bottom: 8px;
+}
+
+.card-modal__comment-input {
+  flex: 1;
+  padding: 8px 12px;
+  border: none;
+  border-radius: var(--card-radius);
+  box-shadow: inset 0 0 0 2px var(--trello-blue);
+  outline: none;
+  resize: none;
+  font-size: var(--font-size-base);
+}
+
+.card-modal__comment-save {
+  margin-left: 28px;
+  margin-bottom: 16px;
+}
+
+.card-modal__activity-list {
+  margin-left: 28px;
+}
+
+.card-modal__activity-item {
+  display: flex;
+  gap: 8px;
+  padding: 8px 0;
+}
+
+.card-modal__activity-content p {
+  font-size: var(--font-size-sm);
+  color: var(--color-gray-700);
+  line-height: 1.4;
+}
+
+.card-modal__activity-time {
+  color: var(--color-gray-500);
+  font-size: var(--font-size-xs);
+}
+
+.card-modal__comment-bubble {
+  background: var(--color-white);
+  border-radius: var(--card-radius);
+  padding: 8px 12px;
+  margin-top: 4px;
+  font-size: var(--font-size-base);
+  line-height: 1.4;
+  box-shadow: var(--shadow-card);
+}
+
+.card-modal__sidebar-title {
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  color: var(--color-gray-600);
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.card-modal__sidebar-section {
+  margin-bottom: 16px;
+  position: relative;
+}
+
+.card-modal__sidebar-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 6px 12px;
+  background: rgba(9, 30, 66, 0.04);
+  border-radius: var(--card-radius);
+  font-size: var(--font-size-sm);
+  color: var(--color-gray-700);
+  text-align: left;
+  margin-bottom: 4px;
+  transition: background var(--transition-fast);
+}
+
+.card-modal__sidebar-btn:hover {
+  background: rgba(9, 30, 66, 0.08);
+}
+
+.card-modal__sidebar-btn--danger:hover {
+  background: #ffebe6;
+  color: var(--label-red);
+}
+
+.card-modal__picker {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  z-index: 100;
+  width: 272px;
+  background: var(--color-white);
+  border-radius: var(--card-radius);
+  box-shadow: var(--shadow-dropdown);
+  padding: 8px;
+  margin-top: 4px;
+}
+
+.card-modal__picker-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: var(--card-radius);
+  font-size: var(--font-size-sm);
+  text-align: left;
+  transition: background var(--transition-fast);
+}
+
+.card-modal__picker-item:hover {
+  background: var(--color-gray-100);
+}
+
+.card-modal__picker-item--selected {
+  background: rgba(0, 121, 191, 0.08);
+}
+
+.card-modal__picker-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-white);
+  margin-bottom: 4px;
+  transition: opacity var(--transition-fast);
+}
+
+.card-modal__picker-label:hover {
+  opacity: 0.85;
+}
+
+.card-modal__new-label {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--color-gray-200);
+}
+
+.card-modal__new-label input {
+  width: 100%;
+  padding: 6px 8px;
+  border: 2px solid var(--color-gray-200);
+  border-radius: var(--card-radius);
+  margin-bottom: 8px;
+  font-size: var(--font-size-sm);
+  outline: none;
+}
+
+.card-modal__new-label input:focus {
+  border-color: var(--trello-blue);
+}
+
+.card-modal__color-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.card-modal__color-swatch {
+  width: 32px;
+  height: 24px;
+  border-radius: 4px;
+  transition: transform var(--transition-fast);
+}
+
+.card-modal__color-swatch--active {
+  transform: scale(1.1);
+  box-shadow: 0 0 0 2px var(--color-white), 0 0 0 4px var(--trello-blue);
+}
+
+.card-modal__cover-picker .card-modal__cover-swatch {
+  width: 48px;
+  height: 32px;
+  border-radius: 4px;
+}
+
+.card-modal__cover-swatch--active {
+  box-shadow: 0 0 0 2px var(--color-white), 0 0 0 4px var(--trello-blue);
+}
+
+.card-modal__btn-primary {
+  padding: 6px 12px;
+  background: var(--trello-blue);
+  color: var(--color-white);
+  border-radius: var(--card-radius);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  transition: background var(--transition-fast);
+}
+
+.card-modal__btn-primary:hover {
+  background: var(--trello-blue-dark);
+}
+
+.card-modal__btn-secondary {
+  padding: 6px 12px;
+  background: rgba(9, 30, 66, 0.04);
+  color: var(--color-gray-700);
+  border-radius: var(--card-radius);
+  font-size: var(--font-size-sm);
+  transition: background var(--transition-fast);
+}
+
+.card-modal__btn-secondary:hover {
+  background: rgba(9, 30, 66, 0.08);
+}
+
+.card-modal__priority select {
+  width: 100%;
+  padding: 6px 8px;
+  border: none;
+  border-radius: var(--card-radius);
+  background: rgba(9, 30, 66, 0.04);
+  font-size: var(--font-size-sm);
+  color: var(--color-gray-700);
+  outline: none;
+}
+
+@media (max-width: 700px) {
+  .card-modal__body {
+    flex-direction: column;
+  }
+
+  .card-modal__sidebar {
+    width: 100%;
+  }
+}
