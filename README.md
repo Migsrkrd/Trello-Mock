@@ -122,16 +122,15 @@ npm run preview
 
 ### GitHub Pages (automatic)
 
-Pushing to `main` triggers the [deploy workflow](.github/workflows/deploy.yml), which builds and publishes the site.
-
-**One-time setup in your GitHub repo:**
-
-1. Go to **Settings → Pages**
-2. Under **Build and deployment**, set **Source** to **GitHub Actions**
-
-After that, every `git push origin main` deploys automatically.
+Pushing to `main` triggers the [deploy workflow](.github/workflows/deploy.yml), which builds and publishes the site using GitHub's official `configure-pages` action to set the correct asset paths.
 
 **Live URL:** https://migsrkrd.github.io/Trello-Mock/
+
+**If you see a blank screen**, open DevTools → Network and check which files 404:
+
+- `main.tsx` → the built `dist/` was not deployed; check the **Verify production build** step in Actions logs — `index.html` must reference `./assets/*.js`, not `/src/main.tsx`
+- `assets/*.js` → wrong base path; the workflow now uses `configure-pages` to fix this automatically
+- Hard-refresh with `Ctrl+Shift+R` after each deploy
 
 ### Manual / other hosts
 
@@ -140,10 +139,10 @@ npm run build
 # Upload dist/ to Vercel, Netlify, or any static host
 ```
 
-For a local production preview with the same base path as GitHub Pages:
+For a local production preview:
 
 ```bash
-BASE_PATH=/Trello-Mock/ npm run build
+npm run build
 npm run preview
 ```
 
